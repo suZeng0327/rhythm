@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>Neon Rhythm Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="start-screen" class="overlay">
+            <h1>NEON RHYTHM</h1>
+            <p>A S D F 키를 사용하여 리듬을 맞추세요!</p>
+            <div id="song-list-container">
+                <h3>SELECT SONG</h3>
+                <div class="song-item active" data-index="0">1. NEXT!</div>
+                <div class="song-item" data-index="1">2. Symbolism (NCS)</div>
+            </div>
+            <button id="start-btn">GAME START</button>
+        </div>
+
+        <div id="pause-screen" class="overlay hidden">
+            <h1>PAUSED</h1>
+            <button id="resume-btn">CONTINUE</button>
+            <button class="menu-btn">SELECT SONG</button>
+        </div>
+
+        <div id="countdown" class="hidden">3</div>
+
+        <div id="result-screen" class="overlay hidden">
+            <h1>FINISH!</h1>
+            <div class="score-info">ACCURACY: <span id="final-score">0</span>%</div>
+            <button id="restart-btn">RESTART</button>
+            <button class="menu-btn">SELECT SONG</button>
+        </div>
+
+        <div class="score-board">ACCURACY: <span id="current-score">100</span>%</div>
+        
+        <div class="volume-control">
+            <span style="font-size: 10px; color: #00f2ff; display: block; transform: rotate(90deg); margin-bottom: 20px;">VOLUME</span>
+            <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.5">
+        </div>
+
+        <canvas id="gameCanvas"></canvas>
+        <audio id="bgm" src="NEXT!.mp4"></audio>
+        <audio id="hit-sound" src="MP_Click.mp3"></audio>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
